@@ -1,0 +1,249 @@
+@import "../style.css"; /* общий фон и шрифты как на home */
+
+/* ============================= */
+/* Основной контейнер страницы   */
+/* ============================= */
+.profile-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Orbitron', sans-serif;
+    color: #c0c8ff;
+    background: linear-gradient(180deg, #0d0d1a, #101026);
+    position: relative;
+    overflow: hidden;
+    gap: 32px;
+    padding: 32px;
+    z-index: 0;
+}
+
+/* Фоновая картинка отдельно */
+.profile-main::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('../assets/bg.png') center center / cover no-repeat fixed;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ============================= */
+/* Верхний блок: пользователь + покупки */
+/* ============================= */
+.profile-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+
+/* ============================= */
+/* Общие стили для блоков с блюром */
+/* ============================= */
+.user-block,
+.purchase-block,
+.questions-history {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--radius-lg);
+    padding: var(--padding-md);
+    border: 1px solid var(--color-border);
+    background: rgba(20,22,38,0.2); /* слегка прозрачный фон для стеклянного эффекта */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* Safari */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============================= */
+/* User Block */
+/* ============================= */
+.user-block h2 {
+    position: relative;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+}
+
+/* Полоса под заголовком */
+.user-block h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 80%;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+}
+
+.user-field {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-md);
+    color: var(--color-text);
+}
+
+.user-field label {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.user-field input {
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: rgba(15,19,34,0.95);
+    color: var(--color-text);
+    outline: none;
+}
+
+.edit-btn {
+    margin-top: 12px;
+    width: fit-content;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+    background-color: var(--color-primary);
+}
+
+/* ============================= */
+/* Purchase / donation Block */
+/* ============================= */
+.purchase-block {
+    background: linear-gradient(135deg, #2b2b4f, #3f3f7f); /* непрозрачный градиент для контраста */
+}
+
+.purchase-block h2 {
+    color: #ffd700;
+    text-align: center;
+}
+
+.balance-cards {
+    display: flex;
+    gap: 12px;
+}
+
+.balance-card {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border-radius: var(--radius-md);
+    text-align: center;
+    padding: 12px;
+    transition: background 0.2s;
+}
+
+.balance-card:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.balance-card p {
+    font-size: 0.85rem;
+    color: #c0c8ff;
+}
+
+.balance-card h3 {
+    font-size: 1.5rem;
+    margin-top: 4px;
+    color: #fff;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    background: #4466ff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.action-btn:hover {
+    background: #6688ff;
+    transform: scale(1.05);
+}
+
+.donate-text {
+    font-size: 0.9rem;
+    color: #ffd700;
+    text-align: center;
+}
+
+/* ============================= */
+/* History Section */
+/* ============================= */
+.questions-history h3 {
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--color-primary);
+}
+
+.questions-history h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 80%;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+}
+
+.history-item {
+    padding: 10px 14px;
+    background: rgba(15,19,34,0.95);
+    border-radius: var(--radius-md);
+}
+
+.history-item .question {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.history-item .info,
+.history-item .answer {
+    font-size: 0.85rem;
+    color: var(--color-info);
+}
+
+.pagination {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pagination button {
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: rgba(15,19,34,0.95);
+    color: var(--color-text);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.pagination button:hover {
+    background-color: rgba(68,102,255,0.2);
+}
+
+.pagination button.active {
+    background: var(--color-accent);
+    color: #fff;
+}

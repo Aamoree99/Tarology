@@ -1,0 +1,50 @@
+[
+  {
+    "model": "tarot.topic",
+    "pk": 1,
+    "fields": {
+      "name": "Любовь",
+      "price": 150
+    }
+  },
+  {
+    "model": "tarot.topic",
+    "pk": 2,
+    "fields": {
+      "name": "Работа и карьера",
+      "price": 200
+    }
+  },
+  {
+    "model": "tarot.topic",
+    "pk": 3,
+    "fields": {
+      "name": "Финансы",
+      "price": 250
+    }
+  },
+  {
+    "model": "tarot.topic",
+    "pk": 4,
+    "fields": {
+      "name": "Здоровье",
+      "price": 120
+    }
+  },
+  {
+    "model": "tarot.topic",
+    "pk": 5,
+    "fields": {
+      "name": "Семья",
+      "price": 180
+    }
+  },
+  {
+    "model": "tarot.topic",
+    "pk": 6,
+    "fields": {
+      "name": "Личностное развитие",
+      "price": 220
+    }
+  }
+]

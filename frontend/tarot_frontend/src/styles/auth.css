@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+/* --- Страница авторизации/регистрации --- */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-main);
+    background: linear-gradient(180deg, #0d0d1a, #101026);
+    position: relative;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.auth-page::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: url('../assets/bg.png') center/cover no-repeat;
+    opacity: 0.2;
+    z-index: 0;
+    transform: scale(1.2);
+}
+
+/* --- Карточка авторизации --- */
+.auth-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+    padding: var(--padding-md);
+    border-radius: var(--radius-lg);
+    background: rgba(20,22,38,0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Заголовок */
+.auth-container h1 {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Ошибка */
+.auth-container .error {
+    color: #ff6b6b;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Floating input --- */
+.input-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--bg-input);
+    color: var(--color-text);
+    font-size: var(--font-md);
+    outline: none;
+    box-shadow: inset 0 0 8px rgba(68,102,255,0.1);
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 8px 2px rgba(68,102,255,0.3);
+}
+
+/* Плейсхолдер в виде спана */
+.input-group .placeholder {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-info);
+    font-size: var(--font-md);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    background: rgba(20,22,38,0.85);
+    padding: 0 4px;
+}
+
+/* Анимация вверх при фокусе или заполнении */
+.input-group input:focus + .placeholder,
+.input-group input:not(:placeholder-shown) + .placeholder,
+.input-group input:valid + .placeholder {
+    top: -8px;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    transform: translateY(0);
+}
+
+/* --- Кнопка Войти с мерцанием (анимация из register-btn) --- */
+.auth-container button {
+    padding: 12px 24px; /* чуть уже, чем full-width */
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(68,102,255,0.5);
+}
+
+/* Мерцание */
+.auth-container button::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.auth-container button:hover::after {
+    left: 110%;
+}
+
+/* Немного уже по ширине */
+.auth-container button {
+    width: auto; /* auto вместо 100% */
+    min-width: 160px;
+}
+
+/* --- Кнопка регистрации — чуть проще, но тоже стильная --- */
+.register-text {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: #88f;
+    margin-top: 1rem;
+}
+
+.register-link {
+    color: inherit;       /* берёт цвет от текста */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.register-link:hover {
+    color: #fff;          /* лёгкое выделение при hover */
+}
+
+/* --- Ссылки --- */
+.auth-container p {
+    text-align: center;
+    color: var(--color-info);
+    font-size: 0.9rem;
+}
+
+.auth-container p a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    transition: 0.2s;
+}
+
+.auth-container p a:hover {
+    color: var(--color-primary);
+}
+
+/* --- Пароль с toggle --- */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Полная ширина для визуала */
+.password-wrapper input {
+    width: 100%;
+    padding: 14px 40px 14px 16px; /* справа место для глаза */
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--bg-input);
+    color: var(--color-text);
+    font-size: var(--font-md);
+    outline: none;
+    box-shadow: inset 0 0 8px rgba(68,102,255,0.1);
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Иконка поверх инпута */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--color-primary);
+    transition: 0.2s;
+    z-index: 2; /* поверх инпута */
+}
+
+.toggle-password:hover {
+    color: var(--color-accent);
+}
+
+/* --- Хедер --- */
+.auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.logo-link {
+    display: block;
+    margin: 0;
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translate(-50%, -90%);
+}
+
+.logo-img {
+    width: 200px;
+    display: block;
+}
+
+/* Модалка политики */
+.policy-modal {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.policy-content {
+    background: #141426;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    max-height: 80%;
+    overflow-y: auto;
+    color: #fff;
+    position: relative;
+}
+.policy-content .close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 16px;
+    }
+    .auth-container h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* --- Step content spacing --- */
+.step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* --- Пространство между input внутри шага --- */
+.step-content > div,
+.step-content > label {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* расстояние между инпутами внутри блока */
+}
+
+/* --- Навигация кнопок (Далее / Назад) --- */
+.nav-buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    gap: 1rem;
+}
+
+.next-btn, .back-btn {
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--color-accent);
+    color: #fff;
+    min-width: 140px;
+    text-align: center;
+}
+.next-btn:hover, .back-btn:hover {
+    background: var(--color-primary);
+    box-shadow: 0 0 12px rgba(68,102,255,0.3);
+}
+.next-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- Checkbox группы --- */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-info);
+}
+
+/* --- Модалка политики --- */
+.policy-modal {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    animation: fadeIn 0.25s forwards;
+}
+
+.policy-content {
+    background: #141426;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    max-height: 80%;
+    overflow-y: auto;
+    color: #fff;
+    position: relative;
+}
+
+.policy-content .close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* --- Центровка текста заголовка --- */
+.text-center {
+    text-align: center;
+}
+
+.password-checks {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    margin-top: -2.5rem;
+    padding: 0 2rem;
+}
+
+.password-checks div {
+    color: #ff6b6b;
+}
+
+.password-checks div.valid {
+    color: #4caf50;
+}
+
+.link-policy {
+    color: #4caf50; /* зеленый для политики */
+    cursor: pointer;
+    text-decoration: underline;
+    margin-right: 4px;
+}
+
+.link-policy:hover {
+    color: #81c784;
+}
+
+.link-terms {
+    color: #2196f3; /* синий для условий */
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+.link-terms:hover {
+    color: #64b5f6;
+}
